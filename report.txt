@@ -1,0 +1,32 @@
+Report for Binance Futures Order Bot Assignment
+
+Author: [Your Name]
+
+1) Assignment brief
+- Build a CLI-based trading bot for Binance USDT-M Futures (Testnet) supporting market & limit orders,
+  with logging, validation, and optional advanced order types (Stop-Limit, OCO, TWAP).
+
+2) Environment & Dependencies
+- Python 3.8+
+- python-binance==1.0.16
+- python-dotenv, requests
+- Create a .env file from .env.template and add testnet API keys.
+
+3) What I implemented
+- Core: Market and Limit orders via CLI modules (src/market_orders.py, src/limit_orders.py)
+- Logging: Structured logs to bot.log
+- Validation: Basic symbol/quantity/price checks
+- Advanced: TWAP (time-sliced market orders), OCO emulation (place TP limit and SL stop-market),
+  Stop-Limit example (requires verifying type names per API version).
+
+4) How to reproduce
+- Activate venv, install requirements, copy .env, run sample commands in README.md.
+
+5) Screenshots & sample runs
+- Please run the sample commands and capture terminal screenshots. Include them when converting this report to PDF.
+
+6) Limitations & Notes
+- python-binance versions differ: if you see AttributeError for futures_create_order, either install the specified version or adapt to the installed package's futures client APIs.
+- OCO is emulated; a production OCO requires websocket monitoring and cancellation logic on fills.
+
+End of report.
